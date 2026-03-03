@@ -50,6 +50,18 @@ struct IsClientUp_S final : DataStruct {
     explicit IsClientUp_S() = default;
 };
 
+struct ScreenshotResult_S final : public DataStruct {
+    std::string image_data;
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(ScreenshotResult_S, image_data);
+};
+
+struct HardwareInfo_S final : public DataStruct {
+    std::string cpu_serial;
+    std::string motherboard_serial;
+    std::string hdd_serial;
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(HardwareInfo_S, cpu_serial, motherboard_serial, hdd_serial);
+};
+
 struct BasicDebugMessageS : public DataStruct {
 };
 

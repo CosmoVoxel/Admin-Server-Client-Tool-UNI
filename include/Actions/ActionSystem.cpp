@@ -75,5 +75,8 @@ std::shared_ptr<Action> ActionManager::createActionFromRequest(const nlohmann::j
 void ActionManager::RegisterActions() const {
     factory->registerAction<RunCommand>();
     factory->registerAction<GetClientStatus>();
+    factory->registerAction<IsClientUp>();
+    factory->registerAction<CaptureScreen>();
+    factory->registerAction<GetHardwareInfo>();
 }
 

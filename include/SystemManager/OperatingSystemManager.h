@@ -20,6 +20,8 @@ public:
 
     static std::string GetClientHDDSerial();
 
+    static std::string CaptureScreen();
+
 private:
     static std::string get_last_line(const std::string &str) {
         const size_t pos = str.find_last_not_of("\n\r");

@@ -48,6 +48,41 @@ protected:
         return IsClientUp_S{true};
     };
 };
+
+class CaptureScreen final : public BaseAction<ScreenshotResult_S>
+{
+public:
+    CaptureScreen() : BaseAction("CaptureScreen", false)
+    {
+    }
+
+protected:
+    ScreenshotResult_S perform() override
+    {
+        ScreenshotResult_S result;
+        result.image_data = OperatingSystemManager::CaptureScreen();
+        return result;
+    }
+};
+
+class GetHardwareInfo final : public BaseAction<HardwareInfo_S>
+{
+public:
+    GetHardwareInfo() : BaseAction("GetHardwareInfo", false)
+    {
+    }
+
+protected:
+    HardwareInfo_S perform() override
+    {
+        HardwareInfo_S hardware_info;
+        hardware_info.cpu_serial = OperatingSystemManager::GetClientCPUSerial();
+        hardware_info.motherboard_serial = OperatingSystemManager::GetClientMotherboardSerial();
+        hardware_info.hdd_serial = OperatingSystemManager::GetClientHDDSerial();
+        return hardware_info;
+    }
+};
+
 // ------------------------------ Actions Registration ------------------------------ //
 
 //!TODO: Register all actions here
@@ -57,11 +92,14 @@ public:
     using Actions = std::vector<std::shared_ptr<Action>>;
 
     Actions on_startup_actions = {
-        std::make_shared<GetClientStatus>()
+        std::make_shared<GetClientStatus>(),
+        std::make_shared<GetHardwareInfo>()
     };
     Actions client_actions = {
         std::make_shared<RunCommand>(),
-        std::make_shared<GetClientStatus>()
+        std::make_shared<GetClientStatus>(),
+        std::make_shared<CaptureScreen>(),
+        std::make_shared<GetHardwareInfo>()
     };
 
     // Actions that will execute for status update.
