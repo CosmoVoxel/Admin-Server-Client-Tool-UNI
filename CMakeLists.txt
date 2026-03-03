@@ -3,8 +3,16 @@ project(Remote_Admin_Tool)
 
 set(CMAKE_CXX_STANDARD 26)
 
+# Enable testing
+enable_testing()
+
 # Define subdirectories for server and client
 add_subdirectory(server)
 add_subdirectory(client)
 add_subdirectory(OSPlaygroundCode)
-add_subdirectory(GUI)
+
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/GUI/CMakeLists.txt")
+    add_subdirectory(GUI)
+endif()
+
+add_subdirectory(tests)
