@@ -93,3 +93,33 @@ std::string OperatingSystemManager::GetClientHDDSerial() {
     const std::string s = ExecuteCommand("wmic diskdrive get serialnumber");
     return get_last_line(s);
 }
+
+std::string OperatingSystemManager::CaptureScreen() {
+#if _WIN32
+    // Windows implementation using PowerShell to capture the screen and convert to Base64
+    const std::string command = "powershell -Command \"[Reflection.Assembly]::LoadWithPartialName('System.Drawing'); "
+                                "[Reflection.Assembly]::LoadWithPartialName('System.Windows.Forms'); "
+                                "$Screen = [System.Windows.Forms.Screen]::PrimaryScreen; "
+                                "$Bitmap = New-Object System.Drawing.Bitmap($Screen.Bounds.Width, $Screen.Bounds.Height); "
+                                "$Graphics = [System.Drawing.Graphics]::FromImage($Bitmap); "
+                                "$Graphics.CopyFromScreen($Screen.Bounds.X, $Screen.Bounds.Y, 0, 0, $Bitmap.Size); "
+                                "$MemoryStream = New-Object System.IO.MemoryStream; "
+                                "$Bitmap.Save($MemoryStream, [System.Drawing.Imaging.ImageFormat]::Png); "
+                                "[Convert]::ToBase64String($MemoryStream.ToArray()); "
+                                "$Graphics.Dispose(); $Bitmap.Dispose(); $MemoryStream.Dispose();\"";
+    return ExecuteCommand(command);
+#else
+    // Linux implementation: try to use 'import' (ImageMagick) or 'scrot'
+    const std::string import_check = "which import";
+    if (!ExecuteCommand(import_check).empty()) {
+        return ExecuteCommand("import -window root png:- | base64");
+    }
+
+    const std::string scrot_check = "which scrot";
+    if (!ExecuteCommand(scrot_check).empty()) {
+        return ExecuteCommand("scrot - | base64");
+    }
+
+    return "Error: No screen capture tools (import or scrot) found on Linux.";
+#endif
+}

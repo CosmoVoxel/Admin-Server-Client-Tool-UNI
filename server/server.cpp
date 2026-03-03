@@ -77,6 +77,7 @@ void Server::StartServer() {
                         request.at("index").is_string() &&
                         request.at("index") == "AdminCredential") {
                         if (request.contains("data")) {
+#ifdef _ADMIN
                             if (request.at("data") == AdminCredentialS{}) {
                                 client_id = request.at("id");
                                 is_admin = true;
@@ -85,6 +86,7 @@ void Server::StartServer() {
                                 SendData(client_socket, ErrorMessageSendingClientIdS{Incorrect});
                                 throw std::invalid_argument("Invalid Admin credentials...");
                             }
+#endif
                         }
                     } else {
                         if (request.contains("id") && request.at("id").is_number()) {
