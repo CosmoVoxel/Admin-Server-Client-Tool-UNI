@@ -197,14 +197,7 @@ void Server::ProcessClientAction(const size_t id, ClientThreadData *thread_data,
         return;
     }
 
-    const json &response = response_opt.value();
-    if (Request::CompareRequests(request, response)) {
-        //std::cout << "PC status is up for client id: " << id << "\n";
-        thread_data->is_client_connected = true;
-    } else {
-        //std::cout << "PC status is down for client id: " << id << "\n";
-        thread_data->is_client_connected = true;
-    }
+    thread_data->is_client_connected = true;
     thread_data->update_status_time();
 }
 
